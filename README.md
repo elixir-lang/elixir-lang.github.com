@@ -178,8 +178,11 @@ and its local destination.
 
 ## Deployment
 
-Netlify builds the site with `pnpm run build` and publishes `dist/`, as
-configured in `netlify.toml`. Netlify installs pnpm dependencies automatically.
+Netlify builds the site with `./deploy.sh` and publishes `dist/`, as
+configured in `netlify.toml`. The script uses mise to install the pinned
+Elixir/OTP toolchain and fetch evaluator dependencies before building Astro.
+Install pnpm dependencies with `pnpm install --frozen-lockfile` before running
+it locally. Netlify installs them automatically.
 
 Publish the whole `dist/` tree, including Popcorn's generated runtime assets.
 The runtime requires cross-origin isolation. On GitHub Pages, the first Run
