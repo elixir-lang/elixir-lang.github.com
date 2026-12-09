@@ -8,7 +8,7 @@ Elixir runs on top of the Erlang Virtual Machine, which provides a scalable and 
 
 Elixir's source code is under the [Apache 2 License](https://github.com/elixir-lang/elixir/blob/main/LICENSE) and is maintained by the [Elixir Team](#team). The source code and contribution guidelines can be found on [the language repository](https://github.com/elixir-lang/elixir).
 
-Elixir v1.0 was released in September 2014 and a new minor version is released every 6 months, around June and December of every year. New releases are announced in the read-only [announcements mailing list](https://groups.google.com/group/elixir-lang-ann) and on the [GitHub releases page](https://github.com/elixir-lang/elixir/releases). Our [security policy](https://github.com/elixir-lang/elixir/security) and [compatibility and deprecation policies](https://hexdocs.pm/elixir/compatibility-and-deprecations.html#content) are also documented.
+Elixir v1.0 was released in September 2014 and a new minor version is released every 6 months, around June and December of every year. New releases are tagged and published on the [GitHub releases page](https://github.com/elixir-lang/elixir/releases). Our [security policy](https://github.com/elixir-lang/elixir/security) and [compatibility and deprecation policies](https://hexdocs.pm/elixir/compatibility-and-deprecations.html#content) are also documented.
 
 Since v1.0, the language development has become focused to provide a stable and consistent core. The Elixir team focuses on language features that:
 
