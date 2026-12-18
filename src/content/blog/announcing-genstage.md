@@ -199,9 +199,7 @@ In order to know which consumer should receive a particular event, producer stag
 
 One of the use cases for GenStage is to consume data from third-party systems. The demand system with back-pressure guarantees we won't import more data than we can effectively handle. The demand dispatcher allows us to easily leverage concurrency when processing the data by simply adding more consumers.
 
-During the Elixir London Meetup, I have live-coded a short example that shows how to use `GenStage` to concurrently process data stored in a PostgreSQL database as a queue:
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/aZuY5-2lwW4" class="video" allowfullscreen title="Elixir London June 2016 w/ José Valim"></iframe>
+During the Elixir London Meetup, I have live-coded a short example that shows how to use `GenStage` to concurrently process data stored in a PostgreSQL database as a queue. [You can watch the video on YouTube](https://www.youtube.com/watch?v=aZuY5-2lwW4).
 
 ### GenStage for event dispatching
 
