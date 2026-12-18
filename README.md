@@ -176,16 +176,18 @@ and its local destination.
 
 ## Deployment
 
-GitHub Pages builds the site through `.github/workflows/deploy.yml`. The
-workflow builds the canonical `https://elixir-lang.org` site and deploys the
-generated `dist` directory.
+Netlify builds the site with `pnpm run build` and publishes `dist/`, as
+configured in `netlify.toml`. Netlify installs pnpm dependencies automatically.
+
+The GitHub Pages workflow remains available in `.github/workflows/deploy.yml`.
 
 The Popcorn WASM hero editor needs cross-origin isolation. Because GitHub
 Pages cannot configure COOP/COEP response headers, production builds load
 `public/coi-serviceworker.js` from `BaseLayout.astro`.
 
-Preview builds emit `noindex, nofollow`. Set `PROD=true` only in the official
-deployment workflow to allow search engines to index the site.
+Preview builds emit `noindex, nofollow`. Set `PROD=true` only for the official
+deployment (Netlify's production context, or the GitHub Pages workflow) to
+allow search engines to index the site.
 
 ## License
 

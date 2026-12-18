@@ -16,6 +16,7 @@ fixes; use `pnpm lint` for the equivalent read-only check.
 
 ## Deployment
 
+- Netlify: `netlify.toml` (production context sets `PROD=true`).
 - GitHub Pages: see `BUNDLE_AVM.md`, `.github/workflows/deploy.yml`, and the
   `coi-serviceworker` setup.
 
