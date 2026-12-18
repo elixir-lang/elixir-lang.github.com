@@ -11,37 +11,35 @@ Elixir v1.14 has just been released. 🎉
 
 Let's check out new features in this release. Like many of the past Elixir releases, this one has a strong focus on developer experience and developer happiness, through improvements to debugging, new debugging tools, and improvements to term inspection. Let's take a quick tour.
 
-Note: this announcement contains [asciinema](https://asciinema.org) snippets. You may need to enable 3rd-party JavaScript on this site in order to see them. If JavaScript is disabled, `noscript` tags with the proper links will be shown.
-
 ## `dbg`
 
 [`Kernel.dbg/2`](https://hexdocs.pm/elixir/Kernel.html#dbg/2) is a new macro that's somewhat similar to [`IO.inspect/2`](https://hexdocs.pm/elixir/IO.html#inspect/2), but specifically tailored for **debugging**.
 
 When called, it prints the value of whatever you pass to it, plus the debugged code itself as well as its location.
 
-<script id="asciicast-510632" src="https://asciinema.org/a/510632.js" async></script><noscript><p><a href="https://asciinema.org/a/510632">See the example in asciinema</a></p></noscript>
+<div data-asciinema="/images/contents/dbg.cast" data-poster="npt:0:20"><p><a href="https://asciinema.org/a/510632">See the example in asciinema</a></p></div>
 
 `dbg/2` can do more. It's a macro, so it *understands Elixir code*. You can see that when you pass a series of `|>` pipes to it. `dbg/2` will print the value for every step of the pipeline.
 
-<script id="asciicast-509506" src="https://asciinema.org/a/509506.js" async></script><noscript><p><a href="https://asciinema.org/a/509506">See the example in asciinema</a></p></noscript>
+<div data-asciinema="/images/contents/dbg-pipeline.cast" data-poster="npt:0:08"><p><a href="https://asciinema.org/a/509506">See the example in asciinema</a></p></div>
 
 ## IEx + dbg
 
 Interactive Elixir (IEx) is Elixir's shell (also known as REPL). In v1.14, we have improved IEx breakpoints to also allow line-by-line stepping:
 
-<script id="asciicast-508048" src="https://asciinema.org/a/508048.js" async></script><noscript><p><a href="https://asciinema.org/a/508048">See the example in asciinema</a></p></noscript>
+<div data-asciinema="/images/contents/iex-breakpoint-stepping.cast" data-poster="npt:0:28"><p><a href="https://asciinema.org/a/508048">See the example in asciinema</a></p></div>
 
 We have also gone one step further and integrated this new functionality with `dbg/2`.
 
 `dbg/2` supports **configurable backends**. IEx automatically replaces the default backend by one that halts the code execution with IEx:
 
-<script id="asciicast-509507" src="https://asciinema.org/a/509507.js" async></script><noscript><p><a href="https://asciinema.org/a/509507">See the example in asciinema</a></p></noscript>
+<div data-asciinema="/images/contents/dbg-pry.cast" data-poster="npt:0:15"><p><a href="https://asciinema.org/a/509507">See the example in asciinema</a></p></div>
 
 We call this process "prying", as you get access to variables and imports, but without the ability to change how the code actually executes.
 
 This also works with pipelines: if you pass a series of `|>` pipe calls to `dbg` (or pipe into it at the end, like `|> dbg()`), you'll be able to step through every line in the pipeline.
 
-<script id="asciicast-509509" src="https://asciinema.org/a/509509.js" async></script><noscript><p><a href="https://asciinema.org/a/509509">See the example in asciinema</a></p></noscript>
+<div data-asciinema="/images/contents/dbg-pry-pipeline.cast" data-poster="npt:0:17"><p><a href="https://asciinema.org/a/509509">See the example in asciinema</a></p></div>
 
 You can keep the default behavior by passing the `--no-pry` option to IEx.
 
@@ -51,7 +49,7 @@ You can keep the default behavior by passing the `--no-pry` option to IEx.
 
 As an another example of the power behind `dbg`, the Livebook team has implemented a visual representation for `dbg` as a backend, where it prints each step of the pipeline as its distinct UI element. You can select an element to see its output or even re-order and disable sections of the pipeline on the fly:
 
-<video src="https://user-images.githubusercontent.com/17034772/187455667-b166ce50-c440-444c-94dc-e2c0280a4924.webm" data-canonical-src="https://user-images.githubusercontent.com/17034772/187455667-b166ce50-c440-444c-94dc-e2c0280a4924.webm" controls="controls" muted="muted" style="max-height:640px;"></video>
+<video src="/images/contents/livebook-dbg.webm" controls muted style="max-height:640px;"></video>
 
 ## PartitionSupervisor
 

@@ -19,7 +19,7 @@ On the footsteps of v1.10, we have further integrated with Erlang's new logger b
 
 IEx also has been improved to show the documentation for Erlang modules directly from your Elixir terminal. For example, here is a clip of me accessing the documentation for [Erlang's gen_server module](https://www.erlang.org/doc/man/gen_server.html):
 
-<script id="asciicast-1Kqwwkn0wMl0feePvWQwHe85G" src="https://asciinema.org/a/1Kqwwkn0wMl0feePvWQwHe85G.js" async></script><noscript><p><a href="https://asciinema.org/a/iAOk0yaZtQDsuJqn2sXa1FRQW">See the example in asciinema</a></p></noscript>
+<div data-asciinema="/images/contents/iex-erlang-docs.cast" data-poster="npt:0:21"><p><a href="https://asciinema.org/a/1Kqwwkn0wMl0feePvWQwHe85G">See the example in asciinema</a></p></div>
 
  This works with Erlang/OTP 23+ and requires Erlang modules to have been compiled with documentation chunks. A huge thank you to the Erlang/OTP team and the Documentation Working Group of the [Erlang Ecosystem Foundation](https://erlef.org/) for making this possible.
 
