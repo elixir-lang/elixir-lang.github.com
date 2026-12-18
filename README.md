@@ -2,7 +2,7 @@
 
 Source for the Elixir language marketing site at <https://elixir-lang.org>.
 
-Static Astro site, content authored in Markdown, deployed with GitHub Pages.
+Static Astro site, content authored in Markdown, deployed with Netlify.
 
 ## Stack
 
@@ -179,15 +179,11 @@ and its local destination.
 Netlify builds the site with `pnpm run build` and publishes `dist/`, as
 configured in `netlify.toml`. Netlify installs pnpm dependencies automatically.
 
-The GitHub Pages workflow remains available in `.github/workflows/deploy.yml`.
+The Popcorn WASM hero editor needs cross-origin isolation (COOP/COEP
+headers), provided by `public/coi-serviceworker.js`.
 
-The Popcorn WASM hero editor needs cross-origin isolation. Because GitHub
-Pages cannot configure COOP/COEP response headers, production builds load
-`public/coi-serviceworker.js` from `BaseLayout.astro`.
-
-Preview builds emit `noindex, nofollow`. Set `PROD=true` only for the official
-deployment (Netlify's production context, or the GitHub Pages workflow) to
-allow search engines to index the site.
+Preview builds emit `noindex, nofollow`. Netlify sets `PROD=true` only in its
+production context, which allows search engines to index the site.
 
 ## License
 

@@ -59,8 +59,8 @@ is a one-shot Docker container.
   exists. It excludes Popcorn from Vite's dep prebundling (so the
   internal worker iframe import resolves) and serves the bundle with
   the SharedArrayBuffer-required headers in dev/preview.
-- GitHub Pages uses `public/coi-serviceworker.js` to provide the cross-origin
-  isolation headers that the static host cannot configure itself.
+- `public/coi-serviceworker.js` provides the cross-origin isolation headers
+  when the host does not set them.
 - The hero React island (`src/components/home/HeroCodeEditor.tsx`)
   HEAD-probes the base-path-aware bundle URL; if the response is 200, it
   dynamically imports `@swmansion/popcorn` and calls
