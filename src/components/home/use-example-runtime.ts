@@ -59,6 +59,8 @@ export function useExampleRuntime() {
     dispose();
     dispatch({ type: "start" });
     const attempt = createPopcornController({
+      // The default 10s boot timeout fails on slow connections.
+      timeoutsMs: { boot: 60_000 },
       onStdout: appendOutput,
       onStderr: appendOutput,
       onError(cause) {
