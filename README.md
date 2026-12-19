@@ -14,7 +14,7 @@ Static Astro site, content authored in Markdown, deployed with Netlify.
   learning resources and version data
 - Shiki for code highlighting: prose via the markdown pipeline, the
   homepage snippets at build time (`src/utilities/elixir-highlight.ts`)
-- [Popcorn](https://github.com/software-mansion/popcorn) (AtomVM + Elixir
+- [Popcorn](https://github.com/software-mansion/popcorn) (Erlang/OTP + Elixir
   in WebAssembly) powering the interactive hero code editor
 - Biome for lint and format
 - Playwright for smoke, visual and accessibility tests
@@ -24,13 +24,15 @@ Static Astro site, content authored in Markdown, deployed with Netlify.
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:4321
+mise install --cd popcorn
+mise exec --cd popcorn -- mix deps.get --check-locked
+mise exec elixir@1.20.4-otp-29 erlang@29.0.6 -- pnpm dev
 ```
 
-The Popcorn hero editor uses the AVM bundle at `public/bundle.avm`. The
-file is committed (~7 MB) so the editor "just works" after `pnpm install`.
-If it's missing the editor gracefully falls back to pre-canned outputs.
-Regeneration instructions live in [`BUNDLE_AVM.md`](./BUNDLE_AVM.md).
+Use the same Elixir/OTP toolchain for `pnpm build`, `pnpm preview`, and
+`pnpm typecheck`. Popcorn's Vite plugin compiles and packages the evaluator
+in `popcorn/`; no generated runtime binaries are committed. Building its
+Brotli dependency also requires `make` and a C compiler.
 
 ## Scripts
 
@@ -43,6 +45,7 @@ Regeneration instructions live in [`BUNDLE_AVM.md`](./BUNDLE_AVM.md).
 | `pnpm lint` | Biome lint only |
 | `pnpm typecheck` | `astro check` (TypeScript across `.astro` and `.ts(x)`) |
 | `pnpm test` | All Playwright specs |
+| `pnpm test:popcorn` | Built homepage examples |
 | `pnpm test:smoke` | Route smoke checks |
 | `pnpm test:visual` | Visual regression snapshots |
 | `pnpm test:a11y` | axe-core accessibility scan |
@@ -56,10 +59,9 @@ elixir-website/
 ├── biome.json
 ├── tsconfig.json
 ├── package.json
-├── BUNDLE_AVM.md              # how to (re)build public/bundle.avm
 ├── AGENTS.md                  # conventions for AI assistants
-├── public/                    # favicon, OG fallback, robots.txt,
-│                              #   bundle.avm (Popcorn runtime)
+├── popcorn/                   # evaluator, locked dependencies and toolchain
+├── public/                    # favicon, OG fallback, robots.txt
 ├── scripts/                   # Deployment and SVG optimization utilities
 ├── src/
 │   ├── assets/                # fonts, icons, logos, images
@@ -176,11 +178,18 @@ and its local destination.
 
 ## Deployment
 
-Netlify builds the site with `pnpm run build` and publishes `dist/`, as
-configured in `netlify.toml`. Netlify installs pnpm dependencies automatically.
+Netlify builds the site with `./deploy.sh` and publishes `dist/`, as
+configured in `netlify.toml`. The script uses mise to install the pinned
+Elixir/OTP toolchain and fetch evaluator dependencies before building Astro.
+Install pnpm dependencies with `pnpm install --frozen-lockfile` before running
+it locally. Netlify installs them automatically.
 
-The Popcorn WASM hero editor needs cross-origin isolation (COOP/COEP
-headers), provided by `public/coi-serviceworker.js`.
+Publish the whole `dist/` tree, including Popcorn's generated runtime assets.
+The runtime requires cross-origin isolation. `netlify.toml` sets
+`Cross-Origin-Opener-Policy: same-origin` and
+`Cross-Origin-Embedder-Policy: require-corp` for pages and runtime workers.
+Other hosts must set these headers as well. Examples start without a reload;
+no isolation service worker is registered.
 
 Preview builds emit `noindex, nofollow`. Netlify sets `PROD=true` only in its
 production context, which allows search engines to index the site.
