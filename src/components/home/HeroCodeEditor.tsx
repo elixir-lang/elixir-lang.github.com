@@ -65,16 +65,36 @@ function ExampleDots({
   );
 }
 
+function PoweredByPopcorn() {
+  return (
+    <a
+      href="https://popcorn.swmansion.com/"
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xs text-micro text-gray-20 sm:text-caption transition-colors duration-base hover:text-white-10 focus-visible:outline-2 focus-visible:outline-purple-40"
+    >
+      <img
+        src={popcornLogo}
+        alt=""
+        className="h-3.5 w-2 brightness-0 sm:h-4 sm:w-2.5 invert motion-safe:animate-popcorn-enter"
+      />
+      Powered by Popcorn
+    </a>
+  );
+}
+
 function RuntimeFeedback({
   runtime,
+  onRun,
   onRetry,
   onCancel,
 }: {
   runtime: ReturnType<typeof useExampleEditor>["runtime"];
+  onRun: () => void;
   onRetry: () => Promise<void>;
   onCancel: () => void;
 }) {
-  const { activity, error, started, working } = runtime;
+  const { activity, error, working } = runtime;
   const hasError = error !== "";
   let feedback = (
     <output aria-label="Elixir runtime status" className="truncate">
@@ -120,21 +140,14 @@ function RuntimeFeedback({
           </button>
         )}
       </div>
-      {started && (
-        <a
-          href="https://popcorn.swmansion.com/"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xs text-micro sm:text-caption transition-colors duration-base hover:text-white-10 focus-visible:outline-2 focus-visible:outline-purple-40"
-        >
-          <img
-            src={popcornLogo}
-            alt=""
-            className="h-3.5 w-2 brightness-0 sm:h-4 sm:w-2.5 invert motion-safe:animate-popcorn-enter"
-          />
-          Powered by Popcorn
-        </a>
-      )}
+      <button
+        type="button"
+        disabled={runtime.disabled}
+        onClick={onRun}
+        className="h-8 min-w-14 shrink-0 cursor-pointer rounded-xs bg-purple-60 px-3 text-small text-white-10 hover:bg-purple-70 focus-visible:outline-2 focus-visible:outline-purple-40 disabled:cursor-wait disabled:opacity-50"
+      >
+        Run
+      </button>
     </div>
   );
 }
@@ -267,14 +280,7 @@ export default function HeroCodeEditor({
               onSelect={actions.select}
               disabled={runtime.disabled}
             />
-            <button
-              type="button"
-              disabled={runtime.disabled}
-              onClick={actions.execute}
-              className="h-8 min-w-14 cursor-pointer rounded-xs bg-purple-60 px-3 text-small text-white-10 hover:bg-purple-70 focus-visible:outline-2 focus-visible:outline-purple-40 disabled:cursor-wait disabled:opacity-50"
-            >
-              Run
-            </button>
+            {runtime.started && <PoweredByPopcorn />}
           </div>
 
           <HighlightedCode
@@ -287,6 +293,7 @@ export default function HeroCodeEditor({
           />
           <RuntimeFeedback
             runtime={runtime}
+            onRun={actions.execute}
             onRetry={actions.retry}
             onCancel={actions.cancel}
           />

@@ -32,7 +32,7 @@ end`,
   {
     title: "Concurrency via lightweight processes",
     code: `# Spawn thousands of concurrent processes
-for i <- 1..1000 do
+for _ <- 1..1000 do
   spawn(fn ->
     IO.puts("Hi")
   end)
