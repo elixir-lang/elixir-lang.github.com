@@ -94,18 +94,18 @@ const { version, otpVersions } = Astro.props;
           <div class="flex flex-col gap-2 pl-5 md:pl-7">
             <span class="flex flex-wrap items-center gap-2 font-sans text-body font-normal text-black">
               <span class="text-black/80" aria-hidden="true">◦</span>
-              Rawhide keeps more recent versions:
-              <code class={codeInline}>sudo dnf --repo=rawhide install elixir elixir-doc erlang erlang-doc</code>
-            </span>
-            <span class="flex flex-wrap items-center gap-2 font-sans text-body font-normal text-black">
-              <span class="text-black/80" aria-hidden="true">◦</span>
-              The default distribution lags behind:
+              Install from the default repositories:
               <code class={codeInline}>sudo dnf install elixir erlang</code>
             </span>
             <span class="flex flex-wrap items-center gap-2 font-sans text-body font-normal text-black">
               <span class="text-black/80" aria-hidden="true">◦</span>
               Documentation packages:
               <code class={codeInline}>sudo dnf install elixir-doc erlang-doc</code>
+            </span>
+            <span class="flex flex-wrap items-center gap-2 font-sans text-body font-normal text-black">
+              <span class="text-black/80" aria-hidden="true">◦</span>
+              Rawhide (Fedora's development branch) keeps more recent versions:
+              <code class={codeInline}>sudo dnf --repo=rawhide install elixir elixir-doc erlang erlang-doc</code>
             </span>
           </div>
         </li>
